@@ -1,0 +1,280 @@
+<div class="container-xxl flex-grow-1 container-p-y">
+  <div class="row mb-6 gy-6">
+    <div class="col-xl">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Student Admission Form</h5>
+          <small class="text-body">Multi-step Form - Indian Education System</small>
+        </div>
+        <div class="card-body">
+
+          <form [formGroup]="admissionForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <ul class="nav nav-tabs mb-4" id="admissionTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button 
+                  class="nav-link" 
+                  [class.active]="currentStep === 'personal'" 
+                  (click)="currentStep = 'personal'"
+                  type="button">Personal Details</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button 
+                  class="nav-link" 
+                  [class.active]="currentStep === 'academic'" 
+                  (click)="goToStep('academic')" 
+                  type="button">Academic Details</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button 
+                  class="nav-link" 
+                  [class.active]="currentStep === 'documents'" 
+                  (click)="goToStep('documents')" 
+                  type="button">Documents</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button 
+                  class="nav-link" 
+                  [class.active]="currentStep === 'declaration'" 
+                  (click)="goToStep('declaration')" 
+                  type="button">Declaration</button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              
+              <div class="tab-pane fade" [class.show]="currentStep === 'personal'" [class.active]="currentStep === 'personal'" role="tabpanel">
+                
+                <div class="mb-6">
+                  <label class="form-label" for="student-fullname">Full Name</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-user"></i></span>
+                    <input 
+                      type="text" 
+                      id="student-fullname" 
+                      class="form-control" 
+                      placeholder="John Doe" 
+                      formControlName="studentFullname" 
+                      [class.is-invalid]="f['studentFullname'].invalid && f['studentFullname'].touched" 
+                    />
+                  </div>
+                  <div *ngIf="f['studentFullname'].invalid && f['studentFullname'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentFullname'].errors?.['required']">Please enter the student's full name.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-dob">Date of Birth</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-calendar"></i></span>
+                    <input 
+                      type="date" 
+                      id="student-dob" 
+                      class="form-control" 
+                      formControlName="studentDob" 
+                      [class.is-invalid]="f['studentDob'].invalid && f['studentDob'].touched" 
+                    />
+                  </div>
+                  <div *ngIf="f['studentDob'].invalid && f['studentDob'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentDob'].errors?.['required']">Date of Birth is required.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-gender">Gender</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-male-female"></i></span>
+                    <select 
+                      id="student-gender" 
+                      class="form-control" 
+                      formControlName="studentGender" 
+                      [class.is-invalid]="f['studentGender'].invalid && f['studentGender'].touched">
+                      <option value="">Select Gender</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div *ngIf="f['studentGender'].invalid && f['studentGender'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentGender'].errors?.['required']">Please select the student's gender.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="father-name">Father's Name</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-male"></i></span>
+                    <input type="text" id="father-name" class="form-control" placeholder="Father's Full Name" formControlName="fatherName" [class.is-invalid]="f['fatherName'].invalid && f['fatherName'].touched" />
+                  </div>
+                  <div *ngIf="f['fatherName'].invalid && f['fatherName'].touched" class="invalid-feedback">
+                    <span *ngIf="f['fatherName'].errors?.['required']">Father's Name is required.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="mother-name">Mother's Name</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-female"></i></span>
+                    <input type="text" id="mother-name" class="form-control" placeholder="Mother's Full Name" formControlName="motherName" [class.is-invalid]="f['motherName'].invalid && f['motherName'].touched" />
+                  </div>
+                  <div *ngIf="f['motherName'].invalid && f['motherName'].touched" class="invalid-feedback">
+                    <span *ngIf="f['motherName'].errors?.['required']">Mother's Name is required.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-phone">Phone Number</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-phone"></i></span>
+                    <input type="text" id="student-phone" class="form-control phone-mask" placeholder="9876543210" formControlName="studentPhone" [class.is-invalid]="f['studentPhone'].invalid && f['studentPhone'].touched" />
+                  </div>
+                  <div *ngIf="f['studentPhone'].invalid && f['studentPhone'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentPhone'].errors?.['required']">A contact phone number is required.</span>
+                    <span *ngIf="f['studentPhone'].errors?.['pattern']">Please enter a valid 10-digit Indian phone number (starts with 6, 7, 8, or 9).</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-email">Email</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-envelope"></i></span>
+                    <input type="email" id="student-email" class="form-control" placeholder="studentexample.com" formControlName="studentEmail" [class.is-invalid]="f['studentEmail'].invalid && f['studentEmail'].touched" />
+                  </div>
+                  <div *ngIf="f['studentEmail'].invalid && f['studentEmail'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentEmail'].errors?.['required']">Email address is required.</span>
+                    <span *ngIf="f['studentEmail'].errors?.['email']">Please enter a valid email address (e.g., studentexample.com).</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-address">Permanent Address</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-map"></i></span>
+                    <textarea 
+                      id="student-address" 
+                      class="form-control"
+                      placeholder="House No, Street, City, State, PIN"
+                      formControlName="studentAddress"
+                      [class.is-invalid]="f['studentAddress'].invalid && f['studentAddress'].touched"
+                    ></textarea>
+                  </div>
+                  <div *ngIf="f['studentAddress'].invalid && f['studentAddress'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentAddress'].errors?.['required']">Permanent Address is required.</span>
+                  </div>
+                </div>
+                
+                <button type="button" class="btn btn-primary mt-3" (click)="goToStep('academic')">Next: Academic Details</button>
+              </div>
+
+              <div class="tab-pane fade" [class.show]="currentStep === 'academic'" [class.active]="currentStep === 'academic'" role="tabpanel">
+                
+                <div class="mb-6">
+                  <label class="form-label" for="student-aadhaar">Aadhaar Number</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-id-card"></i></span>
+                    <input type="text" id="student-aadhaar" class="form-control" placeholder="12-digit Aadhaar No." formControlName="studentAadhaar" [class.is-invalid]="f['studentAadhaar'].invalid && f['studentAadhaar'].touched" />
+                  </div>
+                  <div *ngIf="f['studentAadhaar'].invalid && f['studentAadhaar'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentAadhaar'].errors?.['required']">Aadhaar Number is required.</span>
+                    <span *ngIf="f['studentAadhaar'].errors?.['pattern']">Aadhaar Number must be a 12-digit number.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-category">Category</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-group"></i></span>
+                    <select id="student-category" class="form-control" formControlName="studentCategory" [class.is-invalid]="f['studentCategory'].invalid && f['studentCategory'].touched">
+                      <option value="">Select Category</option>
+                      <option>General</option>
+                      <option>OBC</option>
+                      <option>SC</option>
+                      <option>ST</option>
+                      <option>EWS</option>
+                    </select>
+                  </div>
+                  <div *ngIf="f['studentCategory'].invalid && f['studentCategory'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentCategory'].errors?.['required']">Please select a category.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-course">Course Applied For</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-book"></i></span>
+                    <select id="student-course" class="form-control" formControlName="studentCourse" [class.is-invalid]="f['studentCourse'].invalid && f['studentCourse'].touched">
+                      <option value="">Select Course</option>
+                      <option>B.Tech</option>
+                      <option>B.Sc</option>
+                      <option>B.Com</option>
+                      <option>BA</option>
+                      <option>MBA</option>
+                      <option>M.Tech</option>
+                    </select>
+                  </div>
+                  <div *ngIf="f['studentCourse'].invalid && f['studentCourse'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentCourse'].errors?.['required']">Please select the course you are applying for.</span>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="form-label" for="student-qualification">Last Qualification</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-certification"></i></span>
+                    <input type="text" id="student-qualification" class="form-control"
+                      placeholder="10th / 12th / Diploma / UG" formControlName="studentQualification" [class.is-invalid]="f['studentQualification'].invalid && f['studentQualification'].touched" />
+                  </div>
+                  <div *ngIf="f['studentQualification'].invalid && f['studentQualification'].touched" class="invalid-feedback">
+                    <span *ngIf="f['studentQualification'].errors?.['required']">Last Qualification is required.</span>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <button type="button" class="btn btn-secondary" (click)="currentStep = 'personal'">Previous</button>
+                    <button type="button" class="btn btn-primary" (click)="goToStep('documents')">Next: Documents</button>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" [class.show]="currentStep === 'documents'" [class.active]="currentStep === 'documents'" role="tabpanel">
+                <div class="mb-6">
+                  <label class="form-label" for="student-docs">Upload Documents</label>
+                  <div class="input-group input-group-merge">
+                    <span class="input-group-text"><i class="icon-base bx bx-upload"></i></span>
+                    <input type="file" id="student-docs" class="form-control" multiple formControlName="studentDocs" />
+                  </div>
+                  <div class="form-text">Upload marksheets, Aadhaar, passport photo etc.</div>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-3">
+                    <button type="button" class="btn btn-secondary" (click)="currentStep = 'academic'">Previous</button>
+                    <button type="button" class="btn btn-primary" (click)="goToStep('declaration')">Next: Declaration</button>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" [class.show]="currentStep === 'declaration'" [class.active]="currentStep === 'declaration'" role="tabpanel">
+                <div class="mb-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="student-declaration" formControlName="studentDeclaration" 
+                      [class.is-invalid]="f['studentDeclaration'].invalid && f['studentDeclaration'].touched" />
+                    <label class="form-check-label" for="student-declaration">
+                      I hereby declare that the information provided is true to the best of my knowledge.
+                    </label>
+                  </div>
+                  <div *ngIf="f['studentDeclaration'].invalid && f['studentDeclaration'].touched" class="text-danger mt-1">
+                    <span *ngIf="f['studentDeclaration'].errors?.['required']">You must accept the declaration to submit the application.</span>
+                  </div>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-3">
+                    <button type="button" class="btn btn-secondary" (click)="currentStep = 'documents'">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </div>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
