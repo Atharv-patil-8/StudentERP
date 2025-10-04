@@ -1,0 +1,11 @@
+/* Sidebar closed on mobile */
+.layout-menu:not(.active) {
+  transform: translateX(-100%);
+}
+
+/* Desktop (Sneat default collapse will still work) */
+@media (min-width: 992px) {
+  .layout-menu {
+    transform: none !important;
+  }
+}
