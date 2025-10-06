@@ -1,0 +1,35 @@
+ body {
+            background-color: #f7f7f7; /* Light background */
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            border-radius: 0.5rem; /* Rounded corners */
+            border: none;
+            transition: all 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom background colors mimicking Sneat's 'bg-label-*' pattern */
+        .bg-label-primary { background-color: rgba(105, 108, 255, 0.1) !important; color: #696cff !important; }
+        .bg-label-success { background-color: rgba(113, 221, 55, 0.1) !important; color: #71dd37 !important; }
+        .bg-label-warning { background-color: rgba(255, 171, 0, 0.1) !important; color: #ffab00 !important; }
+        .bg-label-danger { background-color: rgba(255, 62, 29, 0.1) !important; color: #ff3e1d !important; }
+        
+        /* Ensures the SVG scales responsively */
+        .svg-responsive {
+            max-width: 100%;
+            height: auto;
+            width: 75%; /* Maintain relative size on small screens */
+        }
+
+        /* Adjust padding for welcome card on mobile */
+        @media (max-width: 576px) {
+            .welcome-card-content {
+                padding: 1rem !important;
+            }
+            .welcome-card-image {
+                padding: 1rem !important;
+            }
+        }
